@@ -109,6 +109,18 @@ function ParamControl({ param, value, onChange, resolvedParams }: {
       </div>
     )
   }
+  if (param.type === 'textarea') {
+    const rows = Math.max(2, Math.min(8, Math.floor(param.rows ?? 3)))
+    return (
+      <textarea
+        value={value as string}
+        placeholder={param.placeholder ?? ''}
+        rows={rows}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${inputCls} min-h-0 resize-y leading-relaxed`}
+      />
+    )
+  }
   if (param.type === 'float') {
     return <FloatInput value={value as number} onChange={(v) => onChange(v)} className={inputCls}
       min={param.min} max={param.max} step={param.step} label={param.label} />

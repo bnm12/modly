@@ -16,13 +16,15 @@ const REMESH_OPTIONS = [
 interface ParamSchema {
   id: string
   label: string
-  type: 'select' | 'float' | 'int'
+  type: 'select' | 'float' | 'int' | 'textarea'
   default: any
   min?: number
   max?: number
   step?: number
-  options?: { value: any; label: string }[]
+  rows?: number
+  placeholder?: string
   tooltip?: string
+  options?: { value: any; label: string }[]
 }
 
 // ─── Dynamic parameter renderers ───────────────────────────────────────────────
@@ -140,6 +142,18 @@ function DynamicParam({ schema, value, onChange }: { schema: ParamSchema; value:
     case 'select': return <SelectParam schema={schema} value={value} onChange={onChange} />
     case 'float':  return <FloatParam  schema={schema} value={value} onChange={onChange} />
     case 'int':    return <IntParam    schema={schema} value={value} onChange={onChange} />
+    case 'textarea': return (
+      <div className="flex flex-col gap-1.5">
+        <FieldLabel label={schema.label} tooltip={schema.tooltip} />
+        <textarea
+          value={String(value ?? '')}
+          placeholder={schema.placeholder ?? ''}
+          rows={Math.max(2, Math.min(8, Math.floor(schema.rows ?? 3)))}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full px-3 py-2 text-xs rounded-lg bg-zinc-900 border border-zinc-700/60 text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-500 resize-y leading-relaxed"
+        />
+      </div>
+    )
     default:       return null
   }
 }

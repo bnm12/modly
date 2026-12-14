@@ -69,7 +69,7 @@ export type PickerIntent = 'folder' | 'image' | 'mesh' | 'text'
 export interface ParamSchema {
   id:       string
   label:    string
-  type:     'select' | 'int' | 'float' | 'string' | 'file-select'
+  type:     'select' | 'int' | 'float' | 'string' | 'textarea' | 'file-select'
   default:  number | string
   /** select: `hint` is shown under the field while that option is selected. */
   options?: { value: number | string; label: string; hint?: string }[]
@@ -77,6 +77,10 @@ export interface ParamSchema {
   max?:     number
   step?:    number
   tooltip?: string
+  /** textarea: hint shown as placeholder when omitted from the manifest. */
+  placeholder?: string
+  /** textarea: visible rows, clamped to 2–8 in the workflow editor (default: 3). */
+  rows?: number
   show_if?: Record<string, string | number | (string | number)[]>
   // string: which native dialog the browse button opens (default: 'folder')
   pickerIntent?:  PickerIntent

@@ -109,6 +109,24 @@ Modly supports external model and process extensions. Each extension is a GitHub
 
 ![Install models](docs/install-models.png)
 
+### Extension parameter types
+
+Each node's `params_schema` can declare `type: "textarea"` for multiline text
+input. Its `default` is a string; `placeholder` is optional, and `rows` sets
+the visible height (defaults to 3 and is clamped from 2 to 8 rows).
+
+```json
+{
+  "id": "visual_instructions",
+  "label": "Additional Visual Instructions",
+  "type": "textarea",
+  "default": "",
+  "placeholder": "Describe the visual change and where it belongs…",
+  "rows": 4,
+  "tooltip": "The text is sent to the model as part of its prompt."
+}
+```
+
 ### Multiple Hugging Face repositories per model node
 
 A model node whose weights are split across repositories can declare
